@@ -9,7 +9,7 @@
             </div>
             <div class="expiry-footer__actions">
                 <a href="{{ route('register') }}" class="expiry-footer__button expiry-footer__button--primary">Start free</a>
-                <a href="#pricing" class="expiry-footer__button expiry-footer__button--secondary">See pricing</a>
+                <a href="{{ url('/#pricing') }}" class="expiry-footer__button expiry-footer__button--secondary">See pricing</a>
             </div>
         </section>
     </div>
@@ -41,22 +41,21 @@
             <nav class="expiry-footer__links" aria-label="Footer navigation">
                 <section class="expiry-footer__link-group">
                     <h3>Product</h3>
-                    <a class="expiry-footer__link" href="#problem">Why Doc2Due</a>
-                    <a class="expiry-footer__link" href="#features">Features</a>
-                    <a class="expiry-footer__link" href="#pricing">Pricing</a>
-                    <a class="expiry-footer__link" href="#faq">FAQs</a>
+                    <a class="expiry-footer__link" href="{{ url('/#problem') }}">Why Doc2Due</a>
+                    <a class="expiry-footer__link" href="{{ url('/#features') }}">Features</a>
+                    <a class="expiry-footer__link" href="{{ url('/#pricing') }}">Pricing</a>
+                    <a class="expiry-footer__link" href="{{ url('/#faq') }}">FAQs</a>
                 </section>
                 <section class="expiry-footer__link-group">
                     <h3>Who it's for</h3>
-                    <a class="expiry-footer__link" href="#who">Property</a>
-                    <a class="expiry-footer__link" href="#who">Construction</a>
-                    <a class="expiry-footer__link" href="#who">Cleaning</a>
+                    <a class="expiry-footer__link" href="{{ url('/#who') }}">Property</a>
+                    <a class="expiry-footer__link" href="{{ url('/#who') }}">Construction</a>
+                    <a class="expiry-footer__link" href="{{ url('/#who') }}">Cleaning</a>
                 </section>
                 <section class="expiry-footer__link-group">
                     <h3>Company</h3>
-                    <a class="expiry-footer__link" href="#">About us</a>
-                    <a class="expiry-footer__link" href="#">Contact us</a>
-                    <a class="expiry-footer__link" href="#">Support</a>
+                    <a class="expiry-footer__link" href="{{ route('about') }}">About us</a>
+                    <a class="expiry-footer__link" href="{{ route('contact') }}">Contact us</a>
                 </section>
                 <section class="expiry-footer__link-group">
                     <h3>Account</h3>
@@ -74,9 +73,9 @@
         <div class="expiry-footer__legal">
             <p>© 2026 Doc2Due. All rights reserved.</p>
             <nav aria-label="Legal">
-                <a class="expiry-footer__link" href="#">Terms &amp; conditions</a>
-                <a class="expiry-footer__link" href="#">Privacy policy</a>
-                <a class="expiry-footer__link" href="#">Refund &amp; cancellation</a>
+                <a class="expiry-footer__link" href="{{ route('terms') }}">Terms &amp; Conditions</a>
+                <a class="expiry-footer__link" href="{{ route('privacy') }}">Privacy Policy</a>
+                <a class="expiry-footer__link" href="{{ route('refund-policy') }}">Refund &amp; Cancellation</a>
             </nav>
         </div>
     </div>

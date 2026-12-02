@@ -74,7 +74,8 @@
                         </article>
                     @endforeach
                 </div>
-                <p class="mt-6 text-sm text-muted">All prices are per year. Document limit is the total number of documents you can track at one time. Expires {{ $company->plan_expires_at?->format('M j, Y') ?? '—' }}.</p>
+                <p class="mt-6 text-sm text-muted">By paying you agree to our <a href="{{ route('terms') }}" class="font-medium text-brand">Terms &amp; Conditions</a> and <a href="{{ route('refund-policy') }}" class="font-medium text-brand">Refund &amp; Cancellation Policy</a>.</p>
+                <p class="mt-2 text-sm text-muted">All prices are per year. Document limit is the total number of documents you can track at one time. Expires {{ $company->plan_expires_at?->format('M j, Y') ?? '—' }}.</p>
             </div>
 
             <div>

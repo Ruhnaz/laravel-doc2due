@@ -43,5 +43,6 @@
                 {{ __('Register') }}
             </x-primary-button>
         </div>
+        <p class="mt-4 text-sm text-muted">By creating an account you agree to our <a href="{{ route('terms') }}" class="font-medium text-brand">Terms &amp; Conditions</a> and <a href="{{ route('privacy') }}" class="font-medium text-brand">Privacy Policy</a>.</p>
     </form>
 </x-guest-layout>

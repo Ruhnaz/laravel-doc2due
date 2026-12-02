@@ -4,8 +4,15 @@ use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
 
-Schedule::command('reminders:send')->dailyAt('08:00')->withoutOverlapping();
-Schedule::command('plans:expire')->dailyAt('08:30')->withoutOverlapping();
+Schedule::command('reminders:send')
+    ->everyMinute()
+    ->when(fn () => now()->hour === 18)
+    ->withoutOverlapping();
+
+Schedule::command('plans:expire')
+    ->everyMinute()
+    ->when(fn () => now()->hour === 18)
+    ->withoutOverlapping();
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());

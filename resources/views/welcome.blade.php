@@ -59,36 +59,67 @@
         </div>
     </header>
 
-    <section class="bg-page">
-        <div class="mx-auto grid max-w-site items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-20">
-            <div>
+    <section>
+        <div class="bg-page">
+            <div class="mx-auto flex max-w-3xl flex-col items-center px-4 pb-10 pt-16 text-center sm:px-6 lg:pb-14 lg:pt-20">
                 <p class="up spark inline-flex items-center gap-2 text-sm font-semibold text-brand"><span class="h-2 w-2 rounded-full bg-brand"></span>Never Miss an Expiry Date Again.</p>
                 <h1 class="up d2 mt-3 text-4xl font-bold leading-tight text-ink sm:text-5xl">Every document. Every expiry. One place.</h1>
                 <p class="up d3 mt-4 text-lg text-muted">Track insurance, licenses, and contracts in one place, and get reminded before they lapse.</p>
-                <div class="up d4 mt-8 flex flex-col gap-3 sm:flex-row">
+                <div class="up d4 mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center">
                     <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">Start free</a>
                     <a href="#how" class="inline-flex items-center justify-center rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-page">See how it works</a>
                 </div>
-                <ul class="up d4 mt-6 space-y-2 text-sm text-body">
+                <ul class="up d4 mt-6 flex flex-col gap-2 text-left text-sm text-body">
                     <li class="flex gap-2"><span class="text-brand">✓</span> One list for every certificate and contract</li>
                     <li class="flex gap-2"><span class="text-brand">✓</span> Email at 30, 15, and 7 days</li>
                     <li class="flex gap-2"><span class="text-brand">✓</span> Private files, only for your company</li>
                 </ul>
             </div>
-            <div class="hframe rise">
-                <div class="hwin">
-                    <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                    <img class="win fl" src="{{ asset('images/landing/documents-hero.png') }}" alt="Documents">
+        </div>
+        <div class="hero-grid">
+            <div class="hero-stage-inner px-4 py-10 sm:px-6 sm:py-12">
+                <div class="hframe rise w-full">
+                    <div class="hwin">
+                        <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <img class="win" src="{{ asset('images/landing/documents-hero.png') }}" alt="Documents">
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="problem" class="px-4 py-16 sm:px-6 sm:py-20">
+    <section id="features" class="fc rv px-4 py-16 sm:px-6 sm:py-20">
+        <div class="mx-auto max-w-site">
+            <p class="rv mb-2 text-center text-xs font-semibold uppercase tracking-widest text-brand">Features</p>
+            <h2 class="rv text-center text-2xl font-bold text-ink md:text-4xl">Everything you need to stay current</h2>
+            <div class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ([
+                    ['Expiry dashboard', 'See expired, due-soon, and safe documents together.'],
+                    ['30/15/7-day reminders', 'Admins are emailed at 30, 15, and 7 days, then once after expiry.'],
+                    ['Document upload', 'Store private PDF and JPEG files up to 2 MB.'],
+                    ['Contractor management', 'Keep the contractor behind each certificate.'],
+                    ['Multiple employees', 'Invite employees into one company.'],
+                    ['CSV export', 'Download title, category, contractor, expiry date, and status.'],
+                ] as $index => [$title, $text])
+                    <div class="rv flex gap-4">
+                        <span class="tile flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                            <x-icon :name="['chart', 'bell', 'upload', 'team', 'users', 'download'][$index]" :stroke="1.7" />
+                        </span>
+                        <div>
+                            <h3 class="font-semibold text-ink">{{ $title }}</h3>
+                            <p class="mt-1 text-sm text-muted md:text-base">{{ $text }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section id="problem" class="rv px-4 py-16 sm:px-6 sm:py-20">
         <div class="mx-auto max-w-site">
             <div class="rv mx-auto max-w-3xl text-center">
-                <h2 class="text-3xl font-bold text-ink sm:text-4xl">Managing document expiry dates shouldn't be complicated</h2>
-                <p class="mt-3 text-muted">Keeping track of multiple certificates, licenses, insurance policies, and contracts can quickly become overwhelming.</p>
+                <h2 class="text-2xl font-bold text-ink md:text-4xl">Managing document expiry dates shouldn't be complicated</h2>
+                <p class="mt-3 text-base text-muted md:text-lg">Keeping track of multiple certificates, licenses, insurance policies, and contracts can quickly become overwhelming.</p>
             </div>
             <div class="stack mt-12 space-y-6">
                 @foreach ([
@@ -101,19 +132,17 @@
                         {{-- Left column: top-aligned, stagger-revealed children --}}
                         <div class="flex flex-col justify-start">
                             <p class="panel-child text-xs font-semibold uppercase tracking-widest text-white/70">{{ $eyebrow }}</p>
-                            <h3 class="panel-child mt-3 max-w-sm text-2xl font-bold leading-snug">{{ $title }}</h3>
-                            <div class="mt-6 grid grid-cols-2 gap-3">
-                                {{-- Card 1 --}}
-                                <div class="panel-child flex flex-col gap-2 rounded-[16px] bg-panel-soft p-[18px]">
+                            <h3 class="panel-child mt-3 max-w-sm text-xl font-bold leading-snug md:text-2xl">{{ $title }}</h3>
+                            <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <div class="panel-child flex h-full flex-col gap-2 rounded-[16px] bg-panel-soft p-6">
                                     <x-icon :name="$ai" :stroke="1.7" class="h-[22px] w-[22px] shrink-0 text-brand-mid" />
-                                    <span class="text-[16px] font-semibold leading-snug text-ink">{{ $a }}</span>
-                                    <span class="text-[13px] leading-relaxed text-panel-muted">{{ $at }}</span>
+                                    <span class="text-base font-semibold leading-snug text-ink">{{ $a }}</span>
+                                    <span class="text-sm leading-relaxed text-panel-muted md:text-base">{{ $at }}</span>
                                 </div>
-                                {{-- Card 2 --}}
-                                <div class="panel-child flex flex-col gap-2 rounded-[16px] bg-panel-soft p-[18px]">
+                                <div class="panel-child flex h-full flex-col gap-2 rounded-[16px] bg-panel-soft p-6">
                                     <x-icon :name="$bi" :stroke="1.7" class="h-[22px] w-[22px] shrink-0 text-brand-mid" />
-                                    <span class="text-[16px] font-semibold leading-snug text-ink">{{ $b }}</span>
-                                    <span class="text-[13px] leading-relaxed text-panel-muted">{{ $bt }}</span>
+                                    <span class="text-base font-semibold leading-snug text-ink">{{ $b }}</span>
+                                    <span class="text-sm leading-relaxed text-panel-muted md:text-base">{{ $bt }}</span>
                                 </div>
                             </div>
                         </div>
@@ -144,38 +173,16 @@
 
    
 
-    <section id="features" class="fc px-4 py-16 sm:px-6 sm:py-20">
-        <div class="mx-auto max-w-site">
-            <p class="rv mb-2 text-center text-xs font-semibold uppercase tracking-widest text-brand">Features</p>
-            <h2 class="rv text-center text-3xl font-bold text-ink sm:text-4xl">Everything you need to stay current</h2>
-            <div class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ([
-                    ['Expiry dashboard', 'See expired, due-soon, and safe documents together.'],
-                    ['30/15/7-day reminders', 'Admins are emailed at 30, 15, and 7 days, then once after expiry.'],
-                    ['Document upload', 'Store private PDF and JPEG files up to 2 MB.'],
-                    ['Contractor management', 'Keep the contractor behind each certificate.'],
-                    ['Multiple employees', 'Invite employees into one company.'],
-                    ['CSV export', 'Download title, category, contractor, expiry date, and status.'],
-                ] as $index => [$title, $text])
-                    <div class="rv flex gap-4">
-                        <span class="tile flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white">
-                            <x-icon :name="['chart', 'bell', 'upload', 'team', 'users', 'download'][$index]" :stroke="1.7" />
-                        </span>
-                        <div>
-                            <h3 class="font-semibold text-ink">{{ $title }}</h3>
-                            <p class="mt-1 text-sm text-muted">{{ $text }}</p>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-     <section id="how" class="px-4 py-16 sm:px-6 sm:py-20">
+     <section id="how" class="rv px-4 py-16 sm:px-6 sm:py-20">
         <div class="mx-auto max-w-site">
             <p class="rv mb-2 text-center text-xs font-semibold uppercase tracking-widest text-brand">How it works</p>
-            <h2 class="rv text-center text-3xl font-bold text-ink sm:text-4xl">Four steps, then the reminders run</h2>
+            <h2 class="rv text-center text-2xl font-bold text-ink md:text-4xl">Four steps, then the reminders run</h2>
             <ol class="relative mt-14 grid gap-10 lg:grid-cols-4">
-                <span class="absolute left-[12%] right-[12%] top-6 hidden border-t border-dashed border-line lg:block" aria-hidden="true"></span>
+                <div class="pointer-events-none absolute left-[12%] right-[12%] top-6 hidden h-1 lg:block" aria-hidden="true">
+                    <svg class="block h-1 w-full" viewBox="0 0 1000 4" preserveAspectRatio="none">
+                        <path class="about-draw" data-draw d="M0 2 H1000" pathLength="1" />
+                    </svg>
+                </div>
                 @foreach ([
                     ['Create your company', 'Register and you start as the admin on the free Starter plan.'],
                     ['Add documents and dates', 'Upload a PDF or photo and set the category, contractor, and expiry.'],
@@ -187,18 +194,18 @@
                             <x-icon :name="['home', 'upload', 'team', 'bell'][$index]" :stroke="1.7" class="h-6 w-6" />
                         </span>
                         <h3 class="mt-5 font-semibold text-ink">{{ $title }}</h3>
-                        <p class="mt-2 text-sm text-muted">{{ $text }}</p>
+                        <p class="mt-2 text-sm text-muted md:text-base">{{ $text }}</p>
                     </li>
                 @endforeach
             </ol>
         </div>
     </section>
- <section id="who" class="px-4 pb-16 sm:px-6">
+ <section id="who" class="rv px-4 pb-16 sm:px-6">
         <div class="who-box mx-auto max-w-site bg-brand-mid text-white">
             <div class="rv">
                 <p class="text-xs font-semibold uppercase tracking-widest text-white/70">Who it's for</p>
-                <h2 class="mt-3 text-3xl font-bold">Never miss a policy or contract expiry date</h2>
-                <p class="mt-3 text-white/80">Doc2Due is built for teams that juggle documents across properties, sites, clients and suppliers.</p>
+                <h2 class="mt-3 text-2xl font-bold md:text-4xl">Never miss a policy or contract expiry date</h2>
+                <p class="mt-3 text-base text-white/80 md:text-lg">Doc2Due is built for teams that juggle documents across properties, sites, clients and suppliers.</p>
                 <div class="mt-6 flex flex-wrap gap-2">
                     @foreach (['Insurance policies', 'Contracts', 'Licenses', 'Certificates', 'Supplier documents'] as $pill)
                         <span class="rounded-full bg-white/15 px-3 py-1.5 text-sm">{{ $pill }}</span>
@@ -223,10 +230,10 @@
     </section>
    
 
-    <section id="pricing" class="px-4 py-16 sm:px-6 sm:py-20">
+    <section id="pricing" class="rv px-4 py-16 sm:px-6 sm:py-20">
         <div class="mx-auto max-w-site">
             <p class="rv mb-2 text-center text-xs font-semibold uppercase tracking-widest text-brand">Pricing</p>
-            <h2 class="rv text-center text-3xl font-bold text-ink sm:text-4xl">Simple yearly plans</h2>
+            <h2 class="rv text-center text-2xl font-bold text-ink md:text-4xl">Simple yearly plans</h2>
             <div class="mt-10 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach (config('plans') as $slug => $plan)
                     @php
@@ -254,11 +261,11 @@
         </div>
     </section>
 
-    <section id="faq" class="bg-page px-4 py-16 sm:px-6 sm:py-20" x-data="{ item: 0 }">
+    <section id="faq" class="rv bg-page px-4 py-16 sm:px-6 sm:py-20" x-data="{ item: 0 }">
         <div class="mx-auto max-w-site">
-            <div class="mx-auto max-w-2xl text-center">
+            <div class="rv mx-auto max-w-2xl text-center">
                 <p class="text-xs font-semibold uppercase tracking-widest text-brand-legacy">Frequently Asked Questions</p>
-                <h2 class="mt-2 text-3xl font-bold text-ink sm:text-4xl">Questions? Look here.</h2>
+                <h2 class="mt-2 text-2xl font-bold text-ink md:text-4xl">Questions? Look here.</h2>
                 <p class="mt-3 text-muted">Find quick answers about keeping documents and important dates on track.</p>
             </div>
             @php
@@ -277,7 +284,7 @@
                     <div class="flex flex-col gap-4 sm:gap-5">
                         @foreach ($faqs as $index => [$question, $answer])
                             @if ($index % 2 === $column)
-                                <article class="rounded-card border border-line bg-surface p-5 shadow-card sm:p-6">
+                                <article class="rv rounded-card border border-line bg-surface p-5 shadow-card sm:p-6">
                                     <button
                                         type="button"
                                         class="flex w-full items-center justify-between gap-4 text-left font-semibold text-ink"
@@ -316,6 +323,18 @@
     <x-footer />
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const heroStage = document.querySelector('.hero-grid');
+            if (heroStage) {
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const start = window.scrollY;
+                const setHeroProgress = () => {
+                    const progress = reduceMotion ? 1 : Math.min(1, Math.max(0, (window.scrollY - start) / 400));
+                    heroStage.style.setProperty('--progress', String(progress));
+                };
+                setHeroProgress();
+                window.addEventListener('scroll', () => requestAnimationFrame(setHeroProgress), { passive: true });
+            }
+
             const navLinks = document.querySelectorAll('header nav a[href^="#"]');
             const navSections = [...new Set([...navLinks].map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean))];
             const visibleSections = new Map();
@@ -380,6 +399,23 @@
             const panels = document.querySelectorAll('.stack .panel');
             const others = document.querySelectorAll('.rv');
 
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.querySelectorAll('[data-draw]').forEach((el) => {
+                if (reduceMotion || !('IntersectionObserver' in window)) {
+                    el.classList.add('is-in');
+                    return;
+                }
+                const drawObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-in');
+                            drawObserver.disconnect();
+                        }
+                    });
+                }, { threshold: 0.4 });
+                drawObserver.observe(el);
+            });
+
             if (!('IntersectionObserver' in window)) {
                 panels.forEach(revealPanel);
                 others.forEach(el => el.classList.add('in'));
@@ -397,9 +433,14 @@
             // Generic .rv observer (unchanged)
             const rvObs = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) entry.target.classList.add('in');
+                    if (!entry.isIntersecting) return;
+                    const siblings = [...(entry.target.parentElement?.children ?? [])].filter((el) => el.classList.contains('rv'));
+                    const index = siblings.indexOf(entry.target);
+                    if (index > 0) entry.target.style.transitionDelay = (index * 0.08) + 's';
+                    entry.target.classList.add('in');
+                    rvObs.unobserve(entry.target);
                 });
-            }, { threshold: 0.18 });
+            }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
             others.forEach(el => rvObs.observe(el));
         });
     </script>

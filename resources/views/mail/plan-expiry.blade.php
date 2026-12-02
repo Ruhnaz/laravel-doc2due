@@ -1,18 +1,45 @@
 <!DOCTYPE html>
-<html>
-<body style="margin:0;background:#f8fafc;font-family:Arial,Helvetica,sans-serif;color:#1F2937;">
-    <div style="max-width:560px;margin:0 auto;padding:32px 20px;font-family:Arial,Helvetica,sans-serif;">
-        <div style="background:#ffffff;border-radius:16px;padding:28px;">
-            <p style="margin:0 0 8px;font-size:14px;color:#1E7FA8;font-weight:600;">Doc2Due</p>
-            <h1 style="margin:0 0 12px;font-size:22px;font-family:Arial,Helvetica,sans-serif;">{{ $company->plan->name }} expires in {{ $daysBefore }} days</h1>
-            <p style="margin:0;font-size:15px;line-height:1.6;color:#334155;">
-                {{ $company->name }} is on the {{ $company->plan->name }} plan until {{ $company->plan_expires_at->format('M j, Y') }}.
-                Renew from the billing page to keep your document limit. Nothing is deleted if the plan lapses.
-            </p>
-            <p style="margin:24px 0 0;">
-                <a href="{{ route('billing.index') }}" style="display:inline-block;background:#363bb8;color:#ffffff;text-decoration:none;padding:12px 18px;border-radius:8px;font-family:Arial,Helvetica,sans-serif;font-size:14px;">Review billing</a>
-            </p>
-        </div>
-    </div>
+<html lang="en">
+<body style="margin:0;padding:0;background:#F9F7F3;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F9F7F3;margin:0;padding:24px 12px;">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #EAE7E1;border-radius:16px;overflow:hidden;">
+                    <tr>
+                        <td style="background:#363bb8;padding:22px 28px;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;color:#ffffff;">Doc2Due</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:28px;font-family:Arial,Helvetica,sans-serif;color:#1B1F4B;">
+                            <p style="margin:0 0 14px;">
+                                <span style="display:inline-block;background:#FBF0E0;color:#8F5A14;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;">Action required</span>
+                            </p>
+                            <h1 style="margin:0 0 12px;font-size:24px;line-height:1.3;color:#1B1F4B;">{{ $company->plan->name }} ends in {{ $daysBefore }} days</h1>
+                            <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#292D35;">{{ $company->name }} stays on this plan until {{ $company->plan_expires_at->format('M j, Y') }}. It does not renew by itself. Documents stay if the plan returns to Starter. New uploads stop once the Starter limit is reached.</p>
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #EAE7E1;border-radius:12px;">
+                                <tr>
+                                    <td style="padding:12px 16px;border-bottom:1px solid #EAE7E1;font-size:13px;color:#62626E;width:140px;">Plan</td>
+                                    <td style="padding:12px 16px;border-bottom:1px solid #EAE7E1;font-size:14px;color:#1B1F4B;">{{ $company->plan->name }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:12px 16px;border-bottom:1px solid #EAE7E1;font-size:13px;color:#62626E;">Ends</td>
+                                    <td style="padding:12px 16px;border-bottom:1px solid #EAE7E1;font-size:14px;color:#1B1F4B;">{{ $company->plan_expires_at->format('M j, Y') }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:12px 16px;font-size:13px;color:#62626E;">Days remaining</td>
+                                    <td style="padding:12px 16px;font-size:14px;color:#1B1F4B;">{{ $daysBefore }} days</td>
+                                </tr>
+                            </table>
+                            <p style="margin:24px 0 0;">
+                                <a href="{{ route('billing.index') }}" style="display:inline-block;background:#363bb8;color:#ffffff;text-decoration:none;padding:14px 22px;border-radius:10px;font-size:14px;font-weight:700;">Review billing</a>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0 28px 24px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#62626E;">You receive this because you are an admin of {{ $company->name }}. Plan reminders are sent 30, 15 and 7 days before the paid year ends.</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
 </body>
 </html>
